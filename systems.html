@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="favicon/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="favicon/favicon.svg" />
+  <link rel="shortcut icon" href="favicon/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png" />
+  <link rel="manifest" href="favicon/site.webmanifest" />
+  <title>Company Dashboard</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+
+  <script>
+    if (sessionStorage.getItem('isLoggedIn') !== 'true') {
+      window.location.href = 'login.html';
+    }
+  </script>
+
+  <div class="app-container">
+    <aside class="sidebar">
+      <div>
+        <div class="sidebar-header">
+          <img src="LOGO.png" alt="Company Logo" class="logo" onerror="this.src='https://via.placeholder.com/180x50?text=Avaniysh+Interior'">
+        </div>
+        <nav class="sidebar-nav">
+          <ul>
+            <li><a href="index.html"><i class="fa-solid fa-house"></i> <span>Home</span></a></li>
+            <li><a href="employee.html"><i class="fa-solid fa-users"></i> <span>Teams</span></a></li>
+            <li><a href="systems.html" class="active"><i class="fa-solid fa-gears"></i> <span>Systems</span></a></li>
+            <li><a href="documents.html"><i class="fa-solid fa-file-contract"></i> <span>Company Information</span></a></li>
+            <li>
+              <a href="https://aisopcpl.github.io/Product-Video-Library-AISOPCPL/" target="_blank">
+                <i class="fa-solid fa-circle-play"></i> <span>Product Video Library</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <p style="font-size: 11px; margin-bottom: 6px; text-align: center;">© <span id="year"></span> Avaniysh Interior Solutions Pvt. Ltd. All Rights Reserved.</p>
+        <button class="btn-logout" onclick="logout()">
+          <i class="fa-solid fa-right-from-bracket"></i> <span>Sign Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="page-header flex-header">
+        <div>
+          <h1 style="font-size: 1.5rem; font-weight: 700;">Systems Dashboards</h1>
+          <div class="header-divider"></div>
+        </div>
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="systemSearchInput" onkeyup="filterSystems()" placeholder="Search dashboard...">
+        </div>
+      </header>
+
+      <div class="systems-grid" id="systemsGrid">
+        <div class="system-card">
+          <div class="system-card-header">
+            <div class="system-card-icon"><i class="fa-solid fa-list-check"></i></div>
+            <div class="system-card-info"><h3>Checklist Dashboard</h3></div>
+          </div>
+          <a href="https://datastudio.google.com/reporting/b30bad2f-4552-4c9f-8d9d-b8afd5056244/page/gcG5F" target="_blank" class="btn-open-system">
+            <span>Open Dashboard</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+
+        <div class="system-card">
+          <div class="system-card-header">
+            <div class="system-card-icon"><i class="fa-solid fa-diagram-project"></i></div>
+            <div class="system-card-info"><h3>Airlife Gases Pvt. Ltd. Progress Dashboard</h3></div>
+          </div>
+          <a href="https://script.google.com/a/macros/avaniyshinterior.com/s/AKfycbxoo7jVxrxKUBRtqy05_b0T0EK676VBzEPpiK7ntxkTOO_LZdrN4gbEcIHECXni7wq_tg/exec" target="_blank" class="btn-open-system">
+            <span>Open Dashboard</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+
+        <div class="system-card">
+          <div class="system-card-header">
+            <div class="system-card-icon"><i class="fa-solid fa-diagram-project"></i></div>
+            <div class="system-card-info"><h3>Airtech Composite Material India Pvt. Ltd. Progress Dashboard</h3></div>
+          </div>
+          <a href="https://script.google.com/a/macros/avaniyshinterior.com/s/AKfycbxBqPiof-i02R7xg0VxjjLcl99fBL6MQZCfG0rUufBnBhAEYtJ2QIUKvrIkzFQwOIo/exec?page=pms" target="_blank" class="btn-open-system">
+            <span>Open Dashboard</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+
+        <div class="system-card">
+          <div class="system-card-header">
+            <div class="system-card-icon"><i class="fa-solid fa-compass-drafting"></i></div>
+            <div class="system-card-info"><h3>Designer Dashboard</h3></div>
+          </div>
+          <a href="https://script.google.com/macros/s/AKfycbwVo7QspB47nnosKR9GW0UWxvvsK1NhuRCqUxXaVufFNNGgVY8d8RJXA-Y0VSNFoyP4pA/exec" target="_blank" class="btn-open-system">
+            <span>Open Dashboard</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+
+        <div class="system-card">
+          <div class="system-card-header">
+            <div class="system-card-icon"><i class="fa-solid fa-chart-pie"></i></div>
+            <div class="system-card-info"><h3>PC CRM MIS Dashboard</h3></div>
+          </div>
+          <a href="https://script.google.com/a/macros/avaniyshinterior.com/s/AKfycbw06lm1IWj-5Ezer7FNrj9kjb916TYuAe8sxpHPNd0mXAQSQ_qhQjGBlE6-2NZLAPER/exec" target="_blank" class="btn-open-system">
+            <span>Open Dashboard</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+
+        <div class="system-card">
+          <div class="system-card-header">
+            <div class="system-card-icon"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+            <div class="system-card-info"><h3>Accounts Dashboard</h3></div>
+          </div>
+          <a href="https://script.google.com/macros/s/AKfycbylm14CrZ4cPQSO1AzCz0hmGTiM5aEWY_6KEUmngIJTNez-ZtCbBBi6CZ_K6-Y8fE2TnA/exec" target="_blank" class="btn-open-system">
+            <span>Open Dashboard</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+
+         
+        <div class="system-card">
+          <div class="system-card-header">
+            <div class="system-card-icon"><i class="fa-solid fa-square-poll-vertical"></i></div>
+            <div class="system-card-info">
+              <h3>MIS Scoring</h3>
+              <!-- <p>Team scoring KRA/KPI dashboard</p> -->
+            </div>
+          </div>
+          <button type="button" class="btn-open-system" onclick="openMisModal()">
+            <span>View Scoring Table</span> <i class="fa-solid fa-table"></i>
+          </button>
+        </div>
+
+       
+      </div>
+    </main>
+  </div>
+
+   
+  <div class="modal-overlay" id="misModal" onclick="closeMisModal(event)">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-square-poll-vertical" style="color: var(--primary-accent);"></i> MIS Scoring Table</h3>
+        <button type="button" class="btn-close-modal" onclick="closeMisModal()">&times;</button>
+      </div>
+
+      <div class="modal-nav-bar">
+        <label for="memberDropdown" style="font-weight: 700; color: #0f172a; font-size: 0.9rem;">Select Member:</label>
+        <select id="memberDropdown" class="member-select" onchange="onMemberSelectChange()"></select>
+        <span id="dataStatusText" style="font-size: 0.85rem; color: var(--text-muted); margin-left: auto;"></span>
+      </div>
+
+      <div class="modal-body" id="tableContainer"></div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function logout() {
+      sessionStorage.removeItem('isLoggedIn');
+      window.location.href = 'login.html';
+    }
+
+    function filterSystems() {
+      const input = document.getElementById('systemSearchInput').value.toLowerCase();
+      const cards = document.querySelectorAll('.systems-grid .system-card');
+      cards.forEach(card => {
+        const title = card.querySelector('h3').textContent.toLowerCase();
+        card.style.display = title.includes(input) ? "flex" : "none";
+      });
+    }
+
+    const SPREADSHEET_ID = "1V9R9rJ848xIzODTdFZ4f_-OJpZMNbIqpYhX_9WNLJbM";
+    
+    const misMembersList = [
+      { name: "Anuradha Bansode", gid: "1649999565" },
+      { name: "Harshada Shirsale", gid: "1800837815" },
+      { name: "Sakshi Makote", gid: "1506553066" },
+      { name: "Bhakti Bule", gid: "1835137696" },
+      { name: "Sachin Maharana", gid: "1816459295" },
+      { name: "Shubham Pawar", gid: "1203477456" },
+      { name: "Saurav Rathod", gid: "659497243" },
+      { name: "Kiran Chabukswar", gid: "415811273" },
+      { name: "Kiran Hole", gid: "128838134" },
+      { name: "Akash Raut", gid: "446073013" },
+      { name: "Mahavir Chabukswar", gid: "569779458" },
+      { name: "Namrata Raut", gid: "541722736" }
+    ];
+
+    function initMembersDropdown() {
+      const dropdown = document.getElementById("memberDropdown");
+      dropdown.innerHTML = "";
+      misMembersList.forEach(member => {
+        const opt = document.createElement("option");
+        opt.value = member.gid;
+        opt.textContent = member.name;
+        dropdown.appendChild(opt);
+      });
+    }
+
+    function fetchAndDisplayData(gid, memberName) {
+      const container = document.getElementById("tableContainer");
+      const statusText = document.getElementById("dataStatusText");
+
+      statusText.textContent = "Loading data...";
+      container.innerHTML = `
+        <div class="loading-spinner">
+          <i class="fa-solid fa-circle-notch fa-spin" style="font-size: 2rem; color: var(--primary-accent);"></i>
+          <span>Loading scoring table for ${memberName}...</span>
+        </div>
+      `;
+
+     
+      container.innerHTML = `
+        <iframe
+          src="https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/htmlembed?gid=${gid}&single=true&widget=false&headers=false&chrome=false"
+          style="width: 100%; height: 100%; border: none; min-height: 520px;">
+        </iframe>
+      `;
+      statusText.textContent = `Showing: ${memberName}`;
+    }
+
+    function renderExactTable(tableData) {
+      const container = document.getElementById("tableContainer");
+ 
+      const rows = [];
+      tableData.rows.forEach(r => {
+        if (!r.c) return;
+        const vals = r.c.map(cell => (cell ? (cell.f !== undefined ? cell.f : (cell.v !== null ? cell.v : '')) : ''));
+        if (vals.some(v => v !== '')) {
+          rows.push(vals);
+        }
+      });
+
+    
+      let dataRows = rows;
+      if (rows.length > 0 && (String(rows[0][0]).toLowerCase().includes('task') || String(rows[0][1]).toLowerCase().includes('kra'))) {
+        dataRows = rows.slice(1);
+      }
+
+      
+      let currentTask = "";
+      let taskGroups = [];
+
+      dataRows.forEach(r => {
+        let t = String(r[0] || '').trim();
+        if (t !== "") currentTask = t;
+        taskGroups.push({ task: currentTask, row: r });
+      });
+
+      
+      let taskSpans = [];
+      let i = 0;
+      while (i < taskGroups.length) {
+        let task = taskGroups[i].task;
+        let count = 0;
+        let j = i;
+        while (j < taskGroups.length && taskGroups[j].task === task) {
+          count++;
+          j++;
+        }
+        taskSpans.push({ startIndex: i, span: count, taskName: task });
+        i = j;
+      }
+
+      const getColorClass = (val) => {
+        if (!val) return 'color-normal';
+        const str = String(val).trim();
+        if (str.startsWith('-')) return 'color-negative'; // Negative -> Red
+        if (str === '0' || str === '0%' || str === '0.00%') return 'color-zero'; // Zero -> Green
+        return 'color-normal';
+      };
+
+      let html = `
+        <div class="table-wrapper">
+          <table class="mis-custom-table">
+            <thead>
+              <tr>
+                <th style="width: 75px;">Tasks</th>
+                <th>KRA</th>
+                <th>KPI</th>
+                <th>Last<br>Week<br>Actual %</th>
+                <th>Current<br>Week<br>Planned</th>
+                <th>Current<br>Week<br>Actual</th>
+                <th>Current<br>Week<br>Actual %</th>
+                <th>Last Week<br>Commitment</th>
+                <th>Next Week<br>Planned</th>
+              </tr>
+            </thead>
+            <tbody>
+      `;
+
+      taskGroups.forEach((item, idx) => {
+        html += `<tr>`;
+
+        
+        const spanObj = taskSpans.find(s => s.startIndex === idx);
+        if (spanObj) {
+          html += `
+            <td rowspan="${spanObj.span}" class="col-task-title">
+              <span class="vertical-text-box">${spanObj.taskName}</span>
+            </td>
+          `;
+        }
+
+        const r = item.row;
+        const kra = r[1] !== undefined ? r[1] : '';
+        const kpi = r[2] !== undefined ? r[2] : '';
+        const lastWkActPct = r[3] !== undefined ? r[3] : '';
+        const curWkPlan = r[4] !== undefined ? r[4] : '';
+        const curWkAct = r[5] !== undefined ? r[5] : '';
+        const curWkActPct = r[6] !== undefined ? r[6] : '';
+        const lastWkCommit = r[7] !== undefined ? r[7] : '';
+        const nextWkPlan = r[8] !== undefined ? r[8] : '';
+
+        html += `
+          <td class="col-kra">${kra}</td>
+          <td class="col-kpi">${kpi}</td>
+          <td class="col-val ${getColorClass(lastWkActPct)}">${lastWkActPct}</td>
+          <td class="col-val color-normal">${curWkPlan}</td>
+          <td class="col-val color-normal">${curWkAct}</td>
+          <td class="col-val ${getColorClass(curWkActPct)}">${curWkActPct}</td>
+          <td class="col-val ${getColorClass(lastWkCommit)}">${lastWkCommit}</td>
+          <td class="col-val color-normal">${nextWkPlan}</td>
+        `;
+
+        html += `</tr>`;
+      });
+
+      html += `</tbody></table></div>`;
+      container.innerHTML = html;
+    }
+
+    function onMemberSelectChange() {
+      const dropdown = document.getElementById("memberDropdown");
+      fetchAndDisplayData(dropdown.value, dropdown.options[dropdown.selectedIndex].text);
+    }
+
+    function openMisModal() {
+      initMembersDropdown();
+      document.getElementById("misModal").style.display = "flex";
+      if (misMembersList.length > 0) {
+        fetchAndDisplayData(misMembersList[0].gid, misMembersList[0].name);
+      }
+    }
+
+    function closeMisModal(e) {
+      if (!e || e.target.id === "misModal" || e.target.classList.contains("btn-close-modal")) {
+        document.getElementById("misModal").style.display = "none";
+      }
+    }
+  </script>
+</body>
+</html>

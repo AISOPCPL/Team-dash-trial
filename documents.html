@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Company Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/png" href="favicon/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="favicon/favicon.svg" />
+  <link rel="shortcut icon" href="favicon/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png" />
+  <link rel="manifest" href="favicon/site.webmanifest" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+   
+</head>
+<body>
+  <script>
+    if (sessionStorage.getItem('isLoggedIn') !== 'true') {
+      window.location.href = 'login.html';
+    }
+  </script>
+
+  <div class="app-container">
+    <aside class="sidebar">
+      <div>
+        <div class="sidebar-header">
+          <img src="LOGO.png" alt="Company Logo" class="logo" onerror="this.src='https://via.placeholder.com/180x50?text=Avaniysh+Interior'">
+        </div>
+        <nav class="sidebar-nav">
+          <ul>
+            <li>
+              <a href="index.html" class="nav-btn">
+                <i class="fa-solid fa-house"></i> <span>Home</span>
+              </a>
+            </li>
+            <li>
+              <a href="employee.html" class="nav-btn">
+                <i class="fa-solid fa-users"></i> <span>Teams</span>
+              </a>
+            </li>
+            <li>
+              <a href="systems.html" class="nav-btn" data-target="system-view">
+                <i class="fa-solid fa-gears"></i> <span>Systems</span>
+              </a>
+            </li>
+            <li>
+              <a href="documents.html" class="nav-btn active">
+                <i class="fa-solid fa-file-contract"></i> <span>Company Information</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://aisopcpl.github.io/Product-Video-Library-AISOPCPL/"  target="_blank">
+                <i class="fa-solid fa-circle-play"></i>
+                <span>Product Video Library</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+                      <p style="font-size: 11px; margin-bottom: 6px; text-align: center;">© <span id="year"></span> Avaniysh Interior Solutions Pvt. Ltd. All Rights Reserved.</p>
+
+        <button class="btn-logout" onclick="logout()">
+          <i class="fa-solid fa-right-from-bracket"></i> <span>Sign Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section id="documents-view" class="content-view active">
+        <header class="page-header flex-header">
+          <div>
+            <h1>Company Information</h1>
+            <div class="header-divider"></div>
+            <div style="margin-top: 15px; color: #374151;">
+              <h5 style="font-weight: 600; margin-bottom: 4px; color: #1f2937;">
+                REGISTERED OFFICE:
+              </h5>
+              <p style="margin: 0 0 12px 0; font-size: 0.9rem; font-weight: normal; color: #4b5563;">
+                B - 705, Freshia, A. G. Road, Near Kirloskar Brothers Ltd.  
+                Baner Annexe, Pune, Maharashtra - 411021
+              </p>
+
+              <h5 style="font-weight: 600; margin-bottom: 4px; color: #1f2937;">
+                CORPORATE OFFICE:
+              </h5>
+              <p style="margin: 0 0 12px 0; font-size: 0.9rem; font-weight: normal; color: #4b5563;">
+                403, Treza - Business Hub, Near Mohan Nagar, Off - Pune Mumbai Highway,  
+                Bitwise Lane, Baner, Pune, Maharashtra - 411045 
+              </p>
+
+              <h5 style="font-weight: 600; margin: 0 0 15px 0; color: #1f2937;">
+                GST No.: <span style="font-weight: normal; color: #4b5563;">27ABCCA4759N1Z5</span>
+              </h5>
+              <h5 style="font-weight: 600; margin: 0 0 15px 0; color: #1f2937;">
+                CIN No.: <span style="font-weight: normal; color: #4b5563;">U74102PN2025OPC239690</span>
+              </h5>
+
+              <!-- Social Links inside Company Info -->
+<div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #e5e7eb; display: flex; gap: 15px; align-items: center; flex-wrap: wrap;">
+  <span style="font-weight: 600; font-size: 0.9rem; color: #1f2937;">Connect / Links:</span>
+  
+  <!-- Website Link -->
+  <a href="https://www.avaniyshinterior.com/" target="_blank" rel="noopener noreferrer" class="company-social-link website" title="Website">
+    <i class="fa-solid fa-globe"></i>
+  </a>
+  
+  <!-- Instagram Link -->
+  <a href="https://www.instagram.com/avaniyshinterior?igsh=bmRmMm9wbzVwaW41" target="_blank" rel="noopener noreferrer" class="company-social-link instagram" title="Instagram">
+    <i class="fa-brands fa-instagram"></i>
+  </a>
+  
+  <!-- Facebook Link -->
+  <a href="https://www.facebook.com/AvaniyshInteriorSolutions#" target="_blank" rel="noopener noreferrer" class="company-social-link facebook" title="Facebook">
+    <i class="fa-brands fa-facebook"></i>
+  </a>
+  
+  <!-- LinkedIn Link --> 
+  <a href="https://www.linkedin.com/company/team-ais/?originalSubdomain=in" target="_blank" rel="noopener noreferrer" class="company-social-link linkedin" title="LinkedIn">
+    <i class="fa-brands fa-linkedin"></i>
+  </a>
+</div>
+
+
+            </div>
+          </div>
+        </header>
+
+        <div class="doc-grid">
+
+           <a href="https://drive.google.com/file/d/1edUcRPKtsb3VXaEeLk76_u3xt_rbvf37/view" target="_blank" rel="noopener noreferrer" class="doc-card">
+            <div>
+              <i class="fa-solid fa-file-powerpoint doc-icon"></i>
+              <div class="doc-title">Company Profile</div>
+            </div>
+            <div class="doc-action">
+              <span>View Document</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </div>
+          </a>
+
+
+          <a href="https://drive.google.com/file/d/158QeEfge1VPEpNlGc3BtA4Ik0ZC6B6Nu/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="doc-card">
+            <div>
+              <i class="fa-solid fa-shield-halved doc-icon"></i>
+              <div class="doc-title">WC Policy</div>
+            </div>
+            <div class="doc-action">
+              <span>View Document</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </div>
+          </a>
+
+          <a href="https://drive.google.com/file/d/1rmBvsczH8tBYzwG9WFYTD4ZV5AH3yl8D/view?usp=sharing" target="_blank" class="doc-card">
+            <div>
+              <i class="fa-solid fa-file-lines doc-icon"></i>
+              <div class="doc-title">Safety Policy</div>
+              <div class="doc-desc">(Please change client name as per project)</div>
+            </div>
+            <div class="doc-action">
+              <span>View Document</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </div>
+          </a>
+
+          <a href="https://drive.google.com/file/d/1hYfBSkyPod8PMxzMrHJSAcHDyRH4TbnV/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="doc-card">
+            <div>
+              <i class="fa-solid fa-shield-halved doc-icon"></i>
+              <div class="doc-title">Safety Instruction</div>
+            </div>
+            <div class="doc-action">
+              <span>View Document</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </div>
+          </a>
+          
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

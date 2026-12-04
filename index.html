@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Company Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/png" href="favicon/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="favicon/favicon.svg" />
+  <link rel="shortcut icon" href="favicon/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png" />
+  <link rel="manifest" href="favicon/site.webmanifest" />
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<style>
+.metric-card.clickable {
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.metric-card.clickable:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(249, 115, 22, 0.15);
+  border-color: #f97316;
+}
+
+/* Unified Dashboard Popup Modal (For Google Sheets) */
+.universal-modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(3px);
+  z-index: 9999;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.universal-modal-box {
+  background: #ffffff;
+  width: 100%;
+  max-width: 800px;
+  max-height: 90vh;
+  border-radius: 12px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: modalPop 0.2s ease-out;
+}
+
+@keyframes modalPop {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.universal-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: #fff7ed;
+  border-bottom: 2px solid #fed7aa;
+}
+
+.universal-modal-header h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: #1e293b;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.universal-modal-header h3 i {
+  color: #f97316;
+}
+
+.universal-close-btn {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 20px;
+  line-height: 1;
+  color: #64748b;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.universal-close-btn:hover {
+  background: #ef4444;
+  color: #ffffff;
+  border-color: #ef4444;
+}
+
+.universal-modal-body {
+  padding: 10px;
+  overflow-y: auto;
+  overflow-x: auto;
+  flex: 1;
+}
+
+/* Modal Google Sheet Table Styling */
+.dashboard-data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  text-align: left;
+}
+
+.dashboard-data-table thead th {
+  background-color: #f97316;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 12px 14px;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  white-space: nowrap;
+}
+
+.dashboard-data-table thead th:first-child {
+  border-top-left-radius: 6px;
+}
+
+.dashboard-data-table thead th:last-child {
+  border-top-right-radius: 6px;
+}
+
+.dashboard-data-table tbody td {
+  padding: 11px 14px;
+  border-bottom: 1px solid #e2e8f0;
+  color: #334155;
+}
+
+.dashboard-data-table tbody tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+
+.dashboard-data-table tbody tr:hover {
+  background-color: #fff7ed;
+}
+
+.modal-loader {
+  text-align: center;
+  padding: 40px 20px;
+  color: #64748b;
+  font-size: 15px;
+}
+
+.modal-loader i {
+  color: #f97316;
+  font-size: 24px;
+  margin-bottom: 10px;
+  display: block;
+}
+
+/* Direct Full-Screen Image Lightbox (For Team Photo) */
+.direct-photo-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(4px);
+  z-index: 10000;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.direct-photo-overlay img {
+  max-width: 94vw;
+  max-height: 92vh;
+  border-radius: 10px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  object-fit: contain;
+  animation: modalPop 0.2s ease-out;
+}
+
+.direct-photo-close {
+  position: fixed;
+  top: 18px;
+  right: 26px;
+  font-size: 38px;
+  color: #ffffff;
+  background: none;
+  border: none;
+  cursor: pointer;
+  line-height: 1;
+  transition: transform 0.2s, color 0.2s;
+}
+
+.direct-photo-close:hover {
+  color: #f97316;
+  transform: scale(1.1);
+}
+</style>
+<body>
+  <script>
+    if (sessionStorage.getItem('isLoggedIn') !== 'true') {
+      window.location.href = 'login.html';
+    }
+  </script>
+
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div>
+        <div class="sidebar-header">
+          <img src="LOGO.png" alt="Company Logo" class="logo" onerror="this.src='https://via.placeholder.com/180x50?text=Avaniysh+Interior'">
+        </div>
+        <nav class="sidebar-nav">
+          <ul>
+            <li>
+              <a href="index.html" class="nav-btn active">
+                <i class="fa-solid fa-house"></i> <span>Home</span>
+              </a>
+            </li>
+            <li>
+              <a href="employee.html" class="nav-btn">
+                <i class="fa-solid fa-users"></i> <span>Teams</span>
+              </a>
+            </li>
+            <li>
+              <a href="systems.html" class="nav-btn" data-target="system-view">
+                <i class="fa-solid fa-gears"></i> <span>Systems</span>
+              </a>
+            </li>
+            <li>
+              <a href="documents.html" class="nav-btn">
+                <i class="fa-solid fa-file-contract"></i> <span>Company Information</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://aisopcpl.github.io/Product-Video-Library-AISOPCPL/" target="_blank">
+                <i class="fa-solid fa-circle-play"></i>
+                <span>Product Video Library</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <!-- Sign Out Button -->
+      <div class="sidebar-footer">
+        <p style="font-size: 11px; margin-bottom: 6px; text-align: center;">© <span id="year"></span> Avaniysh Interior Solutions Pvt. Ltd. All Rights Reserved.</p>
+
+        <button class="btn-logout" onclick="logout()">
+          <i class="fa-solid fa-right-from-bracket"></i> <span>Sign Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- Home View -->
+      <section id="home-view" class="content-view active">
+        <header class="page-header flex-header">
+          <div>
+            <h1>Dashboard</h1>
+            <div class="user-profile-badge">
+              Welcome, <strong id="logged-in-user-name">Guest</strong>!
+            </div>
+          </div>
+          <!-- Date Display Widget -->
+          <div class="date-widget" style="font-weight: 600; color: var(--text-muted);">
+            <i class="fa-solid fa-calendar-day" style="color: var(--primary-orange);"></i> 
+            <span id="current-date-display">Today</span>
+          </div>
+        </header>
+        <div class="header-divider"></div>
+
+        <!-- Metric Cards (Clickable) -->
+        <div class="metrics-grid" style="margin-top: 20px;">
+          <div class="metric-card clickable" onclick="openCardPopup('team')">
+            <i class="fa-solid fa-user-group"></i>
+            <div>
+              <h3>TOTAL TEAM</h3>
+            </div>
+          </div>
+          <div class="metric-card clickable" onclick="openCardPopup('projects')">
+            <i class="fa-solid fa-diagram-project"></i>
+            <div>
+              <h3>ACTIVE PROJECTS</h3>
+            </div>
+          </div>
+          <div class="metric-card clickable" onclick="openCardPopup('clients')">
+            <i class="fa-solid fa-handshake"></i>
+            <div>
+              <h3>ESTEEMED CLIENTS</h3>
+            </div>
+          </div>
+          <div class="metric-card clickable" onclick="openCardPopup('sheets')">
+            <i class="fa-solid fa-file-excel"></i>
+            <div>
+              <h3>ACTIVE SHEETS</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Projects Gallery -->
+        <div class="section-block">
+          <h2>Recent Project Photos</h2>
+          <div class="gallery-grid">
+            <div class="gallery-card" onclick="openGallery('airtech')">
+              <img src="Projects Images/Airtech.png" alt="Airtech Project Site, Goa" onerror="this.src='https://via.placeholder.com/300x160?text=Goa+Project'">
+              <span>Airtech Composite Material Pvt. Ltd.</span>
+            </div>
+            <div class="gallery-card" onclick="openGallery('standex')">
+              <img src="Projects Images/Standex.png" alt="Standex Project Site" onerror="this.src='https://via.placeholder.com/300x160?text=Standex'">
+              <span>Standex Engraving India Pvt. Ltd.</span>
+            </div>
+            <div class="gallery-card" onclick="openGallery('airlife')">
+              <img src="Projects Images/Airlife.png" alt="AirLife Gases, Chakan" onerror="this.src='https://via.placeholder.com/300x160?text=AirLife+Chakan'">
+              <span>AirLife Gases Pvt. Ltd.</span>
+            </div>
+            <div class="gallery-card" onclick="openGallery('revata')">
+              <img src="Projects Images/Revata.png" alt="Revata Project Site" onerror="this.src='https://via.placeholder.com/300x160?text=Revata'">
+              <span>Revata Engineering Pvt. Ltd.</span>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Project Image Gallery Lightbox Modal -->
+  <div id="image-modal" class="modal-overlay" onclick="closeGalleryOnOverlay(event)">
+    <span class="close-btn" onclick="closeGallery()">&times;</span>
+    <button class="nav-arrow nav-prev" onclick="changePhoto(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+    <div class="modal-content-wrapper">
+      <img id="modal-img" src="" alt="Project Image">
+      <div id="modal-caption" class="modal-caption"></div>
+    </div>
+    <button class="nav-arrow nav-next" onclick="changePhoto(1)"><i class="fa-solid fa-chevron-right"></i></button>
+  </div>
+
+  <!-- 1. DIRECT FULL-SCREEN IMAGE LIGHTBOX (Outside Universal Modal) -->
+  <div id="direct-photo-modal" class="direct-photo-overlay" onclick="closeDirectPhoto()">
+    <button class="direct-photo-close" onclick="closeDirectPhoto()">&times;</button>
+    <img id="direct-photo-img" src="" alt="Team Photo" onclick="event.stopPropagation()">
+  </div>
+
+  <!-- 2. UNIFIED POPUP MODAL (Only For Google Sheet Data) -->
+  <div id="universal-modal" class="universal-modal-overlay" onclick="closeUniversalOnOverlay(event)">
+    <div class="universal-modal-box">
+      <div class="universal-modal-header">
+        <h3 id="universal-modal-title"><i class="fa-solid fa-circle-info"></i> Details</h3>
+        <button class="universal-close-btn" onclick="closeUniversalModal()">&times;</button>
+      </div>
+      <div id="universal-modal-body" class="universal-modal-body">
+        <!-- Dynamic Google Sheet Table will load here -->
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    /* =====================================================================
+       1. CONFIGURATION FOR ALL 4 DASHBOARD CARDS
+       ===================================================================== */
+    const cardConfigs = {
+      team: {
+        type: "image",
+        title: "Total Team",
+        icon: "fa-solid fa-user-group",
+        imageSrc: "Team Photo.png" 
+      },
+      projects: {
+        type: "sheet",
+        title: "Active Projects",
+        icon: "fa-solid fa-diagram-project",
+        sheetId: "1_yoPWOS_1icAxyOdCNhJQ-seONvJRmVAxN3P8uVh3Io",
+        gid: "518261841",                       
+        selectedColumns: ["Project Name", "Location", "Total PO Amount"] 
+      },
+      clients: {
+        type: "sheet",
+        title: "Esteemed Clients",
+        icon: "fa-solid fa-handshake",
+        sheetId: "1EM9IhC4KAjI51aZF0mc6_gGI3ZnQzLiGMRsVYBauitg",
+        gid: "810897741",
+        selectedColumns: ["Project Name", "Client Name", "Location"]
+      },
+      sheets: {
+        type: "sheet",
+        title: "Active Sheets",
+        icon: "fa-solid fa-file-excel",
+        sheetId: "19wENZOPMmXzj-ShPxBirQZBZiemWyrWh6rtLN_EAAA4",
+        gid: "0",
+        selectedColumns: ["Sheet", "Status"]
+      }
+    };
+
+    /* =====================================================================
+   2. OPEN CARD POPUP (CORS-FREE JSONP METHOD - WORKS ON FILE:// & LIVE SERVER)
+   ===================================================================== */
+function openCardPopup(cardKey) {
+  const config = cardConfigs[cardKey];
+  if (!config) return;
+
+  // CASE A: Display Image Directly
+  if (config.type === 'image') {
+    closeUniversalModal();
+    const photoModal = document.getElementById('direct-photo-modal');
+    const photoImg = document.getElementById('direct-photo-img');
+    
+    photoImg.src = config.imageSrc;
+    photoImg.onerror = function() {
+      console.error("Image not found at path:", config.imageSrc);
+      this.src = 'https://via.placeholder.com/1000x600?text=Team+Photo+Not+Found';
+    };
+    photoModal.style.display = 'flex';
+    return;
+  }
+
+  // CASE B: Fetch & Display Google Sheet via JSONP (No CORS Error!)
+  if (config.type === 'sheet') {
+    closeDirectPhoto();
+    const modal = document.getElementById('universal-modal');
+    const titleElem = document.getElementById('universal-modal-title');
+    const bodyElem = document.getElementById('universal-modal-body');
+
+    titleElem.innerHTML = `<i class="${config.icon}"></i> ${config.title}`;
+    modal.style.display = 'flex';
+
+    bodyElem.innerHTML = `
+      <div class="modal-loader">
+        <i class="fa-solid fa-spinner fa-spin"></i>
+        Fetching data from Google Sheet...
+      </div>
+    `;
+
+    // Unique callback function name
+    const callbackName = 'googleSheetCallback_' + Date.now();
+    
+    // Remove old script tag if any
+    const oldScript = document.getElementById('gviz-jsonp-script');
+    if (oldScript) oldScript.remove();
+
+    // Timeout if sheet is private or network fails
+    const timeoutId = setTimeout(() => {
+      delete window[callbackName];
+      bodyElem.innerHTML = `
+        <div class="modal-loader" style="color:#dc2626;">
+          <strong>Timeout / Sheet Not Accessible!</strong><br>
+          <small>Google Sheet sharing permission <b>"Anyone with the link -> Viewer"</b> aahe ka te check kara.</small>
+        </div>`;
+    }, 8000);
+
+    // Define global callback function that Google will call
+    window[callbackName] = function(jsonData) {
+      clearTimeout(timeoutId);
+      delete window[callbackName];
+
+      try {
+        if (!jsonData || jsonData.status === 'error') {
+          throw new Error(jsonData?.errors?.[0]?.detailed_message || 'Google Query Error');
+        }
+
+        if (!jsonData.table || !jsonData.table.cols || !jsonData.table.rows) {
+          bodyElem.innerHTML = `<div class="modal-loader">No records found in this sheet.</div>`;
+          return;
+        }
+
+        let sheetHeaders = jsonData.table.cols.map(col => (col.label || '').trim());
+        let dataRows = jsonData.table.rows;
+
+        if (sheetHeaders.every(h => h === '') && dataRows.length > 0) {
+          sheetHeaders = dataRows[0].c.map(cell => (cell && cell.v ? String(cell.v).trim() : ''));
+          dataRows = dataRows.slice(1);
+        }
+
+        console.log(`[DEBUG] Detected Sheet Headers (${cardKey}):`, sheetHeaders);
+
+        const matchedCols = [];
+        config.selectedColumns.forEach(reqCol => {
+          const colIndex = sheetHeaders.findIndex(h => h.toLowerCase() === reqCol.trim().toLowerCase());
+          if (colIndex !== -1) {
+            matchedCols.push({ name: reqCol, index: colIndex });
+          }
+        });
+
+        if (matchedCols.length === 0) {
+          bodyElem.innerHTML = `
+            <div class="modal-loader" style="color:#dc2626;">
+              <strong>Selected columns not found!</strong><br><br>
+              <small>Expected: <b>${config.selectedColumns.join(', ')}</b></small><br>
+              <small>Actual columns in Sheet: <b>${sheetHeaders.filter(Boolean).join(', ') || 'None'}</b></small>
+            </div>`;
+          return;
+        }
+
+        let tableHTML = `<table class="dashboard-data-table"><thead><tr>`;
+        matchedCols.forEach(col => {
+          tableHTML += `<th>${col.name}</th>`;
+        });
+        tableHTML += `</tr></thead><tbody>`;
+
+        dataRows.forEach(row => {
+          if (!row.c) return;
+          const isRowEmpty = matchedCols.every(col => {
+            const cell = row.c[col.index];
+            return !cell || (cell.v === null && !cell.f);
+          });
+          if (isRowEmpty) return;
+
+          tableHTML += `<tr>`;
+          matchedCols.forEach(col => {
+            const cell = row.c[col.index];
+            const value = cell ? (cell.f !== undefined && cell.f !== null ? cell.f : (cell.v ?? '-')) : '-';
+            tableHTML += `<td>${value}</td>`;
+          });
+          tableHTML += `</tr>`;
+        });
+
+        tableHTML += `</tbody></table>`;
+        bodyElem.innerHTML = tableHTML;
+
+      } catch (err) {
+        console.error(`[DEBUG ERROR - ${cardKey}]:`, err);
+        bodyElem.innerHTML = `
+          <div class="modal-loader" style="color:#dc2626;">
+            <strong>Error parsing sheet data:</strong> ${err.message}
+          </div>`;
+      }
+    };
+
+    // Inject <script> tag to bypass CORS completely
+    const script = document.createElement('script');
+    script.id = 'gviz-jsonp-script';
+    script.src = `https://docs.google.com/spreadsheets/d/${config.sheetId}/gviz/tq?tqx=out:json;responseHandler:${callbackName}&headers=1&gid=${config.gid}`;
+    script.onerror = function() {
+      clearTimeout(timeoutId);
+      delete window[callbackName];
+      bodyElem.innerHTML = `
+        <div class="modal-loader" style="color:#dc2626;">
+          <strong>Unable to connect to Google Sheet.</strong><br>
+          <small>Internet connection ani Sheet ID/GID check kara.</small>
+        </div>`;
+    };
+    document.body.appendChild(script);
+  }
+}
+
+    function closeDirectPhoto() {
+      const photoModal = document.getElementById('direct-photo-modal');
+      if (photoModal) photoModal.style.display = 'none';
+    }
+
+    function closeUniversalModal() {
+      const modal = document.getElementById('universal-modal');
+      if (modal) modal.style.display = 'none';
+    }
+
+    function closeUniversalOnOverlay(event) {
+      if (event.target.id === 'universal-modal') {
+        closeUniversalModal();
+      }
+    }
+
+    /* =====================================================================
+       3. EXISTING PROJECT GALLERY & DASHBOARD FUNCTIONS
+       ===================================================================== */
+    const projectGalleries = {
+      airtech: [
+        { src: 'Projects Images/Airtech/1.png', caption: 'Airtech Composite Material' },
+        { src: 'Projects Images/Airtech/2.png', caption: 'Airtech Composite Material' },
+        { src: 'Projects Images/Airtech/3.png', caption: 'Airtech Composite Material' },
+        { src: 'Projects Images/Airtech/4.png', caption: 'Airtech Composite Material' },
+        { src: 'Projects Images/Airtech/5.png', caption: 'Airtech Composite Material' },
+      ],
+      standex: [
+        { src: 'Projects Images/Standex/1.png', caption: 'Standex' },
+        { src: 'Projects Images/Standex/2.png', caption: 'Standex' },
+        { src: 'Projects Images/Standex/3.png', caption: 'Standex' },
+        { src: 'Projects Images/Standex/4.png', caption: 'Standex' },
+        { src: 'Projects Images/Standex/5.png', caption: 'Standex' }
+      ],
+      airlife: [
+        { src: 'Projects Images/Airlife/1.png', caption: 'AirLife Gases Pvt. Ltd.' },
+        { src: 'Projects Images/Airlife/2.png', caption: 'AirLife Gases Pvt. Ltd.' },
+        { src: 'Projects Images/Airlife/3.png', caption: 'AirLife Gases Pvt. Ltd.' },
+        { src: 'Projects Images/Airlife/4.png', caption: 'AirLife Gases Pvt. Ltd.' }
+      ],
+      revata: [
+        { src: 'Projects Images/Revata/1.png', caption: 'Revata' },
+        { src: 'Projects Images/Revata/2.png', caption: 'Revata' },
+        { src: 'Projects Images/Revata/3.png', caption: 'Revata' },
+        { src: 'Projects Images/Revata/4.png', caption: 'Revata' },
+        { src: 'Projects Images/Revata/5.png', caption: 'Revata' },
+        { src: 'Projects Images/Revata/6.png', caption: 'Revata' },
+        { src: 'Projects Images/Revata/7.png', caption: 'Revata' },
+        { src: 'Projects Images/Revata/8.png', caption: 'Revata' },
+      ]
+    };
+
+    let currentProjectKey = '';
+    let currentPhotoIndex = 0;
+
+    function openGallery(projectKey) {
+      if (!projectGalleries[projectKey]) return;
+      currentProjectKey = projectKey;
+      currentPhotoIndex = 0;
+      updateModalContent();
+      document.getElementById('image-modal').style.display = 'flex';
+    }
+
+    function updateModalContent() {
+      const gallery = projectGalleries[currentProjectKey];
+      const photo = gallery[currentPhotoIndex];
+      const imgElem = document.getElementById('modal-img');
+      
+      imgElem.src = photo.src;
+      imgElem.onerror = function() {
+        this.src = 'https://via.placeholder.com/600x400?text=Image+Not+Found';
+      };
+      
+      document.getElementById('modal-caption').innerText = 
+        `${photo.caption} (${currentPhotoIndex + 1} / ${gallery.length})`;
+    }
+
+    function changePhoto(direction) {
+      const gallery = projectGalleries[currentProjectKey];
+      if (!gallery || gallery.length === 0) return;
+      
+      currentPhotoIndex = (currentPhotoIndex + direction + gallery.length) % gallery.length;
+      updateModalContent();
+    }
+
+    function closeGallery() {
+      document.getElementById('image-modal').style.display = 'none';
+    }
+
+    function closeGalleryOnOverlay(event) {
+      if (event.target.id === 'image-modal') {
+        closeGallery();
+      }
+    }
+
+    // Keyboard controls (Arrow keys & Esc key)
+    document.addEventListener('keydown', (e) => {
+      const galleryModal = document.getElementById('image-modal');
+      if (galleryModal.style.display === 'flex') {
+        if (e.key === 'ArrowLeft') changePhoto(-1);
+        if (e.key === 'ArrowRight') changePhoto(1);
+        if (e.key === 'Escape') closeGallery();
+      }
+      if (e.key === 'Escape') {
+        closeUniversalModal();
+        closeDirectPhoto();
+      }
+    });
+
+    // Set Current Date Automatically
+    document.addEventListener('DOMContentLoaded', () => {
+      const dateElem = document.getElementById('current-date-display');
+      if (dateElem) {
+        const options = { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' };
+        dateElem.innerText = new Date().toLocaleDateString('en-US', options);
+      }
+    });
+
+    function logout() {
+      sessionStorage.removeItem('isLoggedIn');
+      window.location.href = 'login.html';
+    }
+  </script>
+</body>
+</html>
